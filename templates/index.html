@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>🔐 Memory Game</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(135deg,#1e3c72,#2a5298);
+    color: white;
+    padding: 50px;
+}
+
+.box {
+    font-size: 40px;
+    margin: 20px;
+    letter-spacing: 20px;
+}
+
+input {
+    padding: 10px;
+    font-size: 18px;
+    width: 50px;
+    text-align: center;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 18px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🧠 Запомни числа!</h1>
+
+<div id="numbers" class="box">
+    {{ nums[0] }} {{ nums[1] }} {{ nums[2] }}
+</div>
+
+<form method="post" action="/">
+
+    <!-- скрытые правильные числа -->
+    <input type="hidden" name="res1" value="{{ nums[0] }}">
+    <input type="hidden" name="res2" value="{{ nums[1] }}">
+    <input type="hidden" name="res3" value="{{ nums[2] }}">
+
+    <br><br>
+
+    <input type="number" name="num1" required min="1" max="9">
+    <input type="number" name="num2" required min="1" max="9">
+    <input type="number" name="num3" required min="1" max="9">
+
+    <br>
+    <button type="submit">Проверить</button>
+</form>
+
+<h2>{{ Message }}</h2>
+
+<script>
+const numbersDiv = document.getElementById("numbers");
+
+// скрываем через 1 секунду
+setTimeout(() => {
+    numbersDiv.innerText = "🔒 🔒 🔒";
+}, 1000);
+</script>
+
+</body>
+</html>
